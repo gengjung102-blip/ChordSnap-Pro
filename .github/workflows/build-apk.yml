@@ -29,8 +29,24 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
+          pip install pillow
+          python3 - << 'EOF'
+          from PIL import Image, ImageDraw
+          img = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
+          d = ImageDraw.Draw(img)
+          d.rounded_rectangle([32, 32, 992, 992], radius=220, fill=(255, 179, 0, 255))
+          d.ellipse([280, 620, 460, 770], fill=(24, 24, 24, 255))
+          d.ellipse([325, 655, 415, 735], fill=(255, 179, 0, 255))
+          d.ellipse([540, 550, 720, 700], fill=(24, 24, 24, 255))
+          d.ellipse([585, 585, 675, 665], fill=(255, 179, 0, 255))
+          d.rectangle([405, 340, 460, 695], fill=(24, 24, 24, 255))
+          d.rectangle([665, 270, 720, 625], fill=(24, 24, 24, 255))
+          d.polygon([(405, 340), (720, 270), (720, 345), (405, 415)], fill=(24, 24, 24, 255))
+          img.save("icon.png", "PNG")
+          EOF
           npm install -D @capacitor/assets
           npx capacitor-assets generate --iconPath icon.png
+          
       - name: Inject Custom MainActivity (Long-Press Image Copy/Save & Share Target)
         run: |
           mkdir -p android/app/src/main/java/com/chordsnap/offline
