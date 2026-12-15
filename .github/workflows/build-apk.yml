@@ -29,7 +29,8 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
-
+          npm install -D @capacitor/assets
+          npx capacitor-assets generate --iconPath icon.png
       - name: Inject Custom MainActivity (Long-Press Image Copy/Save & Share Target)
         run: |
           mkdir -p android/app/src/main/java/com/chordsnap/offline
